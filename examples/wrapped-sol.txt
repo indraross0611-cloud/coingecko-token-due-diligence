@@ -1,0 +1,34 @@
+================================================================
+TOKEN DUE-DILIGENCE  —  Wrapped SOL (WSOL)
+================================================================
+Contract : So11111111111111111111111111111111111111112
+CoinGecko: wrapped-solana  |  data mode: free public API (onchain holder data unavailable)
+
+RAW NUMBERS (CoinGecko API v3, live)
+  Price          : $59.89
+  Market cap     : $830.01M
+  24h volume     : $293.96M
+  Change 24h     : -0.52%
+  Change 7d      : -18.11%
+  Change 30d     : -32.80%
+  ATH            : $290.30 (-79.37% from ATH, 2025-01-19T03:20:39.000Z)
+  Circulating    : 13,859,661
+  Total supply   : 13,859,661
+  Tickers        : 100 exchanges listed (trust score not provided by this endpoint)
+
+SCORE (0-100, higher = safer)
+  Liquidity                    25/25
+  Market size                  12/20
+  Volatility                   12/20
+  Trading activity             15/15
+  Concentration / red flags    15/20
+  TOTAL                        79/100
+
+VERDICT: LOW RISK  (79/100)
+Why:
+  - Weakest pillar: market size (12/20 points).
+  - Weakest pillar: volatility (12/20 points).
+  - Holder concentration is UNVERIFIED (no API key) — do not treat this as a clean bill of health.
+
+Disclaimer: automated due-diligence signal only, not financial advice. Always verify the contract address yourself.
+Data by CoinGecko API.

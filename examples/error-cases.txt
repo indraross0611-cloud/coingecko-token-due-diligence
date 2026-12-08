@@ -1,0 +1,7 @@
+$ python agent.py not-an-address
+ERROR: 'not-an-address' is not a valid Solana contract address (expected 32-44 base58 characters, e.g. DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263).
+exit:2
+
+$ python agent.py 11111111111111111111111111111111
+ERROR: Token not found: CoinGecko has no listing for Solana contract 11111111111111111111111111111111. Check the address — a wrong character, a token on another chain, or a token too new/unlisted for CoinGecko.
+exit:3
