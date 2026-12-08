@@ -1,0 +1,92 @@
+======================================================================
+TOKEN DUE-DILIGENCE AGENT — LIVE DEMO (CoinGecko data, free public API)
+======================================================================
+Read-only. No wallet. No API key. Data by CoinGecko API.
+
+======================================================================
+LIVE RUN 1 of 2 — BONK (Bonk)
+======================================================================
+Contract: DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263
+
+================================================================
+TOKEN DUE-DILIGENCE  —  Bonk (BONK)
+================================================================
+Contract : DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263
+CoinGecko: bonk  |  data mode: free public API (onchain holder data unavailable)
+
+RAW NUMBERS (CoinGecko API v3, live)
+  Price          : $1.9e-06
+  Market cap     : $167.03M
+  24h volume     : $16.87M
+  Change 24h     : -2.42%
+  Change 7d      : -12.55%
+  Change 30d     : -31.69%
+  ATH            : $5.82e-05 (-96.74% from ATH, 2024-11-19T20:01:06.000Z)
+  Circulating    : 87,994,262,131,902
+  Total supply   : 87,994,262,131,906
+  Tickers        : 100 exchanges listed (trust score not provided by this endpoint)
+
+SCORE (0-100, higher = safer)
+  Liquidity                    20/25
+  Market size                  12/20
+  Volatility                    8/20
+  Trading activity             13/15
+  Concentration / red flags    12/20
+  TOTAL                        65/100
+
+VERDICT: MEDIUM RISK  (65/100)
+Why:
+  - Weakest pillar: volatility (8/20 points).
+  - Weakest pillar: market size (12/20 points).
+  - Holder concentration is UNVERIFIED (no API key) — do not treat this as a clean bill of health.
+  ! WARNING: -97% below all-time high
+
+Disclaimer: automated due-diligence signal only, not financial advice. Always verify the contract address yourself.
+Data by CoinGecko API.
+
+[pause — let the verdict sink in]
+======================================================================
+LIVE RUN 2 of 2 — JUP (Jupiter)
+======================================================================
+Contract: JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN
+
+================================================================
+TOKEN DUE-DILIGENCE  —  Jupiter (JUP)
+================================================================
+Contract : JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN
+CoinGecko: jupiter-exchange-solana  |  data mode: free public API (onchain holder data unavailable)
+
+RAW NUMBERS (CoinGecko API v3, live)
+  Price          : $0.200937
+  Market cap     : $666.95M
+  24h volume     : $35.13M
+  Change 24h     : -0.32%
+  Change 7d      : -18.25%
+  Change 30d     : -15.50%
+  ATH            : $2.00 (-89.95% from ATH, 2024-01-31T07:02:47.000Z)
+  Circulating    : 3,319,369,204
+  Total supply   : 6,861,485,465
+  Tickers        : 100 exchanges listed (trust score not provided by this endpoint)
+
+SCORE (0-100, higher = safer)
+  Liquidity                    20/25
+  Market size                  12/20
+  Volatility                   16/20
+  Trading activity             11/15
+  Concentration / red flags    11/20
+  TOTAL                        70/100
+
+VERDICT: LOW RISK  (70/100)
+Why:
+  - Weakest pillar: holder concentration (11/20 points).
+  - Weakest pillar: market size (12/20 points).
+  - Holder concentration is UNVERIFIED (no API key) — do not treat this as a clean bill of health.
+
+Disclaimer: automated due-diligence signal only, not financial advice. Always verify the contract address yourself.
+Data by CoinGecko API.
+
+======================================================================
+DEMO COMPLETE — both tokens scored live from CoinGecko data
+======================================================================
+Honest limit: holder concentration is UNVERIFIED without the Analyst
+API key — the agent says so on screen instead of inventing holder data.

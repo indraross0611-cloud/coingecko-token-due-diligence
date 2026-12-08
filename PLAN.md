@@ -44,27 +44,37 @@ nothing pushed.
       as-is — it is complete and honest about the unverified pillar.
       Do not fake holder data.
 
-### 2. Demo video (3 min, script outline in README.md)
-- [ ] Record terminal runs (BONK + one HIGH RISK / unknown token).
-      Use a small-cap Solana token for the HIGH RISK run — pick one
-      live at recording time and keep its output in `examples/`.
+### 2. Demo video (3 min) — package ready 9 Dec 2026, recording NOT done
+- [x] `demo/DEMO_SCRIPT.md` — word-for-word narration, 319 words
+      (≈2:07–2:27 at 130–150 wpm, 2:39 even at 120 wpm), timed sections
+      0:00 problem / 0:20 what it does / 1:00 live runs / 2:20 score +
+      close. Honest throughout: holder pillar labelled UNVERIFIED,
+      no holder-data claims, scores flagged as live (rehearsal numbers
+      must be replaced by the on-screen number if they move).
+- [x] `demo/demo.sh` — runnable rehearsal runner (BONK then JUP, headers
+      + 5s pauses, free API only, no key/wallet). Live run 9 Dec 2026
+      verified end to end, exit 0, log saved as
+      `demo/demo-run-2026-12-09.txt`: **BONK 65/100 MEDIUM RISK,
+      JUP 70/100 LOW RISK** (JUP moved from 68 MEDIUM on 8 Dec —
+      live data, read the screen at recording time).
+- [ ] **Record the screen (human job, not agent):** large-font terminal,
+      run `./demo.sh` from `demo/`, voiceover per DEMO_SCRIPT.md,
+      cut to ≤3:00. Upload unlisted, link in submission.
 - [ ] One simple architecture diagram (address → CoinGecko → rubric →
       verdict). No AI-generated imagery with text.
-- [ ] Voiceover + edit to ≤3:00. Upload unlisted, link in submission.
+- [ ] If the Analyst key arrives before recording: re-run with the key
+      and use the before/after (UNVERIFIED → real holder data) as the
+      strongest demo beat. If not, ship the free-mode demo as-is —
+      it is complete and honest (see §1).
 
 ### 3. Repo + submit checklist
-- [ ] **BLOCKER — GitHub kedaimastani is SUSPENDED** (confirmed 7 Dec
-      2026, banner: "Access to your account has been suspended due to
-      a violation of our Terms of Service"). Submission requires a
-      **public GitHub repo**. Decision needed from Indra, before
-      13 Dec ideally:
-      - (a) file a GitHub appeal and hope it is reinstated in time, or
-      - (b) submit from a teammate's GitHub account / a new account
-            (check Superteam rules on team submissions first).
-      Do NOT push anywhere until this is decided.
-- [ ] When the repo destination is settled: `git init`, add files,
-      first commit, push to the public repo. Include README, LICENSE
-      (MIT), `agent.py`, `examples/`, `.env.example`.
+- [x] **GitHub blocker RESOLVED 9 Dec 2026 (was: kedaimastani SUSPENDED).**
+      Repo live at https://github.com/indraross0611-cloud/coingecko-token-due-diligence
+      (public), scaffold pushed 9 Dec 04:26 WIB, commit `0b0e6a62`,
+      10 files verified on `main`. Do NOT push further changes without
+      Indra's approval (standing gate) — the demo files in `demo/`
+      are local-only until he says push.
+- [ ] Add a LICENSE (MIT) file before submission (not yet in the repo).
 - [ ] Submission needs (per Superteam Earn listing): public repo URL +
       3-min demo link. Submit only with Indra's explicit YES per item
       (standing approval-gate rule).
