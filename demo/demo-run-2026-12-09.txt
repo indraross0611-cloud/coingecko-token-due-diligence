@@ -1,7 +1,8 @@
 ======================================================================
-TOKEN DUE-DILIGENCE AGENT — LIVE DEMO (CoinGecko data, free public API)
+TOKEN DUE-DILIGENCE AGENT — LIVE DEMO (CoinGecko data, Analyst key)
 ======================================================================
-Read-only. No wallet. No API key. Data by CoinGecko API.
+Read-only. No wallet. Analyst key loaded — holder data verified.
+Data by CoinGecko API.
 
 ======================================================================
 LIVE RUN 1 of 2 — BONK (Bonk)
@@ -15,14 +16,14 @@ Contract : DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263
 CoinGecko: bonk  |  data mode: Pro/Analyst key (onchain enabled)
 
 RAW NUMBERS (CoinGecko API v3, live)
-  Price          : $1.89e-06
-  Market cap     : $166.22M
-  24h volume     : $16.73M
-  Change 24h     : -2.25%
-  Change 7d      : -11.05%
-  Change 30d     : -29.66%
+  Price          : $1.88e-06
+  Market cap     : $165.86M
+  24h volume     : $16.43M
+  Change 24h     : -2.54%
+  Change 7d      : -11.44%
+  Change 30d     : -31.15%
   ATH            : $5.82e-05 (-96.76% from ATH, 2024-11-19T20:01:06.000Z)
-  Circulating    : 87,994,262,131,901
+  Circulating    : 87,994,262,088,176
   Total supply   : 87,994,262,131,901
   Tickers        : 100 exchanges listed (trust score not provided by this endpoint)
 
@@ -30,11 +31,11 @@ SCORE (0-100, higher = safer)
   Liquidity                    20/25
   Market size                  12/20
   Volatility                    8/20
-  Trading activity             13/15
+  Trading activity             11/15
   Concentration / red flags    10/20
-  TOTAL                        63/100
+  TOTAL                        61/100
 
-VERDICT: MEDIUM RISK  (63/100)
+VERDICT: MEDIUM RISK  (61/100)
 Why:
   - Weakest pillar: volatility (8/20 points).
   - Weakest pillar: holder concentration (10/20 points).
@@ -56,13 +57,13 @@ Contract : JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN
 CoinGecko: jupiter-exchange-solana  |  data mode: Pro/Analyst key (onchain enabled)
 
 RAW NUMBERS (CoinGecko API v3, live)
-  Price          : $0.199067
-  Market cap     : $660.78M
-  24h volume     : $34.37M
-  Change 24h     : -0.28%
-  Change 7d      : -16.63%
-  Change 30d     : -14.08%
-  ATH            : $2.00 (-90.05% from ATH, 2024-01-31T07:02:47.000Z)
+  Price          : $0.196775
+  Market cap     : $653.36M
+  24h volume     : $33.58M
+  Change 24h     : -1.81%
+  Change 7d      : -17.64%
+  Change 30d     : -16.53%
+  ATH            : $2.00 (-90.16% from ATH, 2024-01-31T07:02:47.000Z)
   Circulating    : 3,319,369,204
   Total supply   : 6,861,485,465
   Tickers        : 100 exchanges listed (trust score not provided by this endpoint)
@@ -87,5 +88,5 @@ Data by CoinGecko API.
 ======================================================================
 DEMO COMPLETE — both tokens scored live from CoinGecko data
 ======================================================================
-Honest limit: holder concentration is UNVERIFIED without the Analyst
-API key — the agent says so on screen instead of inventing holder data.
+Holder concentration verified with the Analyst key — top-10 share
+is real CoinGecko onchain data, not a guess.

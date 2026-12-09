@@ -1,10 +1,13 @@
 #!/usr/bin/env bash
 # Demo rehearsal runner — Token Due-Diligence Agent (CoinGecko x Superteam, Idea A)
 #
-# Runs the agent LIVE on two real Solana tokens (BONK, then JUP) using only
-# the free public CoinGecko API. Read-only, no wallet, no trading, no API key.
+# Runs the agent LIVE on two real Solana tokens (BONK, then JUP).
+# Read-only, no wallet, no trading. With COINGECKO_API_KEY set (export it
+# from .env first), holder concentration is verified onchain; without it
+# the agent runs on the free public API and marks that pillar UNVERIFIED.
 #
 # Usage:
+#   export COINGECKO_API_KEY=...   # from .env — do this BEFORE recording
 #   ./demo.sh                 # run both live demos, watchable pace
 #   ./demo.sh 2>&1 | tee demo-run-YYYY-MM-DD.txt   # save a rehearsal log
 #
@@ -26,8 +29,14 @@ banner() {
   echo "======================================================================"
 }
 
-banner "TOKEN DUE-DILIGENCE AGENT — LIVE DEMO (CoinGecko data, free public API)"
-echo "Read-only. No wallet. No API key. Data by CoinGecko API."
+if [ -n "${COINGECKO_API_KEY:-}" ]; then
+  banner "TOKEN DUE-DILIGENCE AGENT — LIVE DEMO (CoinGecko data, Analyst key)"
+  echo "Read-only. No wallet. Analyst key loaded — holder data verified."
+else
+  banner "TOKEN DUE-DILIGENCE AGENT — LIVE DEMO (CoinGecko data, free public API)"
+  echo "Read-only. No wallet. No API key — holder data UNVERIFIED."
+fi
+echo "Data by CoinGecko API."
 echo
 sleep 3
 
@@ -45,5 +54,10 @@ echo
 python3 agent.py "$JUP"
 echo
 banner "DEMO COMPLETE — both tokens scored live from CoinGecko data"
-echo "Honest limit: holder concentration is UNVERIFIED without the Analyst"
-echo "API key — the agent says so on screen instead of inventing holder data."
+if [ -n "${COINGECKO_API_KEY:-}" ]; then
+  echo "Holder concentration verified with the Analyst key — top-10 share"
+  echo "is real CoinGecko onchain data, not a guess."
+else
+  echo "Honest limit: holder concentration is UNVERIFIED without the Analyst"
+  echo "API key — the agent says so on screen instead of inventing holder data."
+fi

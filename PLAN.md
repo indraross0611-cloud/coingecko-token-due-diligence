@@ -57,16 +57,20 @@ demo package updated to key-verified numbers.** Repo pushed (scaffold
 - [x] `demo/DEMO_SCRIPT.md` — word-for-word narration, 317 words
       (≈2:07–2:26 at 130–150 wpm, 2:38 even at 120 wpm), timed sections
       0:00 problem / 0:20 what it does / 1:00 live runs / 2:20 score +
-      close. Updated 9 Dec 07:21 WIB to the key-verified rehearsal
-      (BONK 63, JUP 62, both MEDIUM) and to the honest framing: the
-      key made scores lower, not better. Scores flagged as live
-      (rehearsal numbers must be replaced by the on-screen number
-      if they move).
+      close. Updated 9 Dec 08:39 WIB to the latest key-verified
+      rehearsal (BONK 61, JUP 62, both MEDIUM) and to the honest
+      framing: the key made scores lower, not better. Scores flagged
+      as live (rehearsal numbers must be replaced by the on-screen
+      number if they move).
 - [x] `demo/demo.sh` — runnable rehearsal runner (BONK then JUP, headers
-      + 5s pauses, no wallet). Live run 9 Dec 2026 ~07:21 WIB WITH the
-      Analyst key verified end to end, exit 0, log saved as
-      `demo/demo-run-2026-12-09.txt`: **BONK 63/100 MEDIUM RISK,
-      JUP 62/100 LOW RISK**. Run with the key loaded for recording.
+      + 5s pauses, no wallet). Banner adapts to the key: with the key it
+      says "Analyst key loaded — holder data verified", without it the
+      honest UNVERIFIED line (fixed 9 Dec 08:39 — the old banner wrongly
+      said "free API only" even with the key). Live run 9 Dec 2026
+      ~08:39 WIB WITH the Analyst key verified end to end, exit 0,
+      log saved as `demo/demo-run-2026-12-09.txt`: **BONK 61/100
+      MEDIUM RISK, JUP 62/100 MEDIUM RISK**. Run with the key loaded
+      for recording.
 - [ ] **Record the screen (human job, not agent):** large-font terminal,
       run `bash demo.sh` from `demo/` with the key loaded, voiceover
       per DEMO_SCRIPT.md, cut to ≤3:00. Upload unlisted, link in

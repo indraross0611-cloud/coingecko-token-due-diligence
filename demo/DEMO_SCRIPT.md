@@ -4,7 +4,7 @@
 **Entry:** Idea A — paste a Solana contract address, get a transparent 0–100 risk score.
 **Repo:** https://github.com/indraross0611-cloud/coingecko-token-due-diligence
 **Runner:** `./demo.sh` (runs the agent live on BONK, then JUP)
-**Rehearsal run (with Analyst key):** 9 Dec 2026 ~07:21 WIB — BONK 63/100 MEDIUM RISK, JUP 62/100 MEDIUM RISK
+**Rehearsal run (with Analyst key):** 9 Dec 2026 ~08:39 WIB — BONK 61/100 MEDIUM RISK, JUP 62/100 MEDIUM RISK
 (full log: `demo-run-2026-12-09.txt`)
 
 ## How to use this file
@@ -53,7 +53,7 @@
 [ON SCREEN: run `./demo.sh`. Say nothing while each command's output prints;
 narrate only in the gaps. The script pauses 5 seconds between runs.]
 
-> First, BONK. I paste the contract address and run it. Price, market cap, twenty-four-hour volume — all live from CoinGecko. The score comes back sixty-three out of a hundred — medium risk. Volatility is the weakest pillar, and BONK is ninety-seven percent below its all-time high.
+> First, BONK. I paste the contract address and run it. Price, market cap, twenty-four-hour volume — all live from CoinGecko. The score comes back sixty-one out of a hundred — medium risk. Volatility is the weakest pillar, and BONK is ninety-seven percent below its all-time high.
 
 [ON SCREEN: pause on the BONK verdict while the script waits, then JUP runs.]
 
@@ -87,12 +87,12 @@ narrate only in the gaps. The script pauses 5 seconds between runs.]
 - [ ] "Data by CoinGecko API" attribution must be visible (it is in the
       CLI output and in the end card).
 
-## Rehearsal reference (9 Dec 2026 ~07:21 WIB, `./demo.sh`, WITH Analyst key)
+## Rehearsal reference (9 Dec 2026 ~08:39 WIB, `./demo.sh`, WITH Analyst key)
 
 | Token | Contract | Price | MCap | 24h Vol | 7d / 30d | Score | Verdict |
 |---|---|---|---|---|---|---|---|
-| BONK | `DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263` | $0.00000189 | $166.22M | $16.73M | −11.05% / −29.66% | 63 | MEDIUM RISK |
-| JUP | `JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN` | $0.199067 | $660.78M | $34.37M | −16.63% / −14.08% | 62 | MEDIUM RISK |
+| BONK | `DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263` | $0.00000188 | $165.86M | $16.43M | −11.44% / −31.15% | 61 | MEDIUM RISK |
+| JUP | `JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN` | $0.196775 | $653.36M | $33.58M | −17.64% / −16.53% | 62 | MEDIUM RISK |
 
 JUP's story is the demo's strongest beat: it scored 68 MEDIUM on 8 Dec and
 70 LOW on 9 Dec, both without the key — then dropped to 62 MEDIUM once the
