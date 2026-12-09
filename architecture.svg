@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="1020" viewBox="0 0 860 1020" font-family="Liberation Sans, Arial, sans-serif">
+  <rect width="860" height="1020" fill="#ffffff"/>
+  <text x="430" y="48" text-anchor="middle" font-size="26" font-weight="bold" fill="#1a1a1a">Token Due-Diligence Agent</text>
+  <text x="430" y="78" text-anchor="middle" font-size="16" fill="#555555">CoinGecko x Superteam — Long Tail hackathon (AI Agents track)</text>
+
+  <!-- Step 1: input -->
+  <rect x="180" y="110" width="500" height="72" rx="10" fill="#eef2ff" stroke="#4f46e5" stroke-width="2"/>
+  <text x="430" y="140" text-anchor="middle" font-size="18" font-weight="bold" fill="#1a1a1a">1 · Solana contract address</text>
+  <text x="430" y="166" text-anchor="middle" font-size="15" fill="#444444">User pastes one token contract address — nothing else</text>
+  <path d="M430 182 L430 212" stroke="#888888" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- Step 2: CoinGecko -->
+  <rect x="60" y="212" width="740" height="218" rx="10" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/>
+  <text x="430" y="242" text-anchor="middle" font-size="18" font-weight="bold" fill="#1a1a1a">2 · CoinGecko API (live data)</text>
+  <rect x="80" y="258" width="345" height="150" rx="8" fill="#ffffff" stroke="#16a34a" stroke-width="1.5"/>
+  <text x="252" y="284" text-anchor="middle" font-size="15" font-weight="bold" fill="#166534">Free public API — no key</text>
+  <text x="97" y="310" font-size="14" fill="#333333">GET /coins/solana/contract/{address}</text>
+  <text x="97" y="334" font-size="14" fill="#333333">Price, market cap, 24h volume</text>
+  <text x="97" y="358" font-size="14" fill="#333333">24h / 7d / 30d change, ATH + drawdown</text>
+  <text x="97" y="382" font-size="14" fill="#333333">Supply, tickers (exchange breadth)</text>
+  <rect x="435" y="258" width="345" height="150" rx="8" fill="#ffffff" stroke="#16a34a" stroke-width="1.5"/>
+  <text x="607" y="284" text-anchor="middle" font-size="15" font-weight="bold" fill="#166534">Analyst key — Pro API</text>
+  <text x="452" y="310" font-size="14" fill="#333333">GET /onchain/.../tokens/{address}/info</text>
+  <text x="452" y="334" font-size="14" fill="#333333">GT Score, holder count, top-10 share</text>
+  <text x="452" y="358" font-size="14" fill="#333333">Mint / freeze authority, honeypot flag</text>
+  <text x="452" y="382" font-size="14" fill="#333333">GET .../top_holders — holder list</text>
+  <path d="M430 430 L430 460" stroke="#888888" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- Step 3: rubric -->
+  <rect x="60" y="460" width="740" height="200" rx="10" fill="#fffbeb" stroke="#d97706" stroke-width="2"/>
+  <text x="430" y="490" text-anchor="middle" font-size="18" font-weight="bold" fill="#1a1a1a">3 · Transparent rubric — 0 to 100</text>
+  <text x="90" y="524" font-size="15" fill="#333333">Liquidity — 25 pts (24h volume tiers)</text>
+  <text x="90" y="550" font-size="15" fill="#333333">Market size — 20 pts (market-cap tiers)</text>
+  <text x="90" y="576" font-size="15" fill="#333333">Volatility — 20 pts (7d / 30d moves, ATH drawdown)</text>
+  <text x="90" y="602" font-size="15" fill="#333333">Trading activity — 15 pts (turnover + exchange breadth)</text>
+  <text x="90" y="628" font-size="15" fill="#333333">Concentration / red flags — 20 pts (GT Score + top-10 share)</text>
+  <path d="M430 660 L430 690" stroke="#888888" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- Step 4: verdict -->
+  <rect x="180" y="690" width="500" height="150" rx="10" fill="#fef2f2" stroke="#dc2626" stroke-width="2"/>
+  <text x="430" y="720" text-anchor="middle" font-size="18" font-weight="bold" fill="#1a1a1a">4 · Score + verdict</text>
+  <text x="430" y="750" text-anchor="middle" font-size="16" fill="#333333">0–100 score, broken into the five sub-scores</text>
+  <text x="430" y="778" text-anchor="middle" font-size="16" font-weight="bold" fill="#166534">&#8805; 70 LOW RISK</text>
+  <text x="430" y="778" text-anchor="middle" font-size="16" fill="#333333" opacity="0">.</text>
+  <text x="430" y="806" text-anchor="middle" font-size="15" fill="#333333">40–69 MEDIUM RISK · &lt; 40 HIGH RISK · plus 3 reasons</text>
+
+  <!-- Footer -->
+  <text x="430" y="890" text-anchor="middle" font-size="15" fill="#555555">Read-only · No wallet · No trading · Every point traces to a printed number</text>
+  <text x="430" y="916" text-anchor="middle" font-size="15" fill="#555555">Without the key, holder concentration is labelled UNVERIFIED — never invented</text>
+  <text x="430" y="960" text-anchor="middle" font-size="14" fill="#888888">Data by CoinGecko API · https://github.com/indraross0611-cloud/coingecko-token-due-diligence</text>
+  <defs><marker id="arrow" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="#888888"/></marker></defs>
+</svg>

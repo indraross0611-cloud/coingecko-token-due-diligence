@@ -71,8 +71,10 @@ demo package updated to key-verified numbers.** Repo pushed (scaffold
       run `bash demo.sh` from `demo/` with the key loaded, voiceover
       per DEMO_SCRIPT.md, cut to ≤3:00. Upload unlisted, link in
       submission. Never show the key on screen.
-- [ ] One simple architecture diagram (address → CoinGecko → rubric →
-      verdict). No AI-generated imagery with text.
+- [x] Architecture diagram DONE 9 Dec 2026: `architecture.svg`
+      (address → CoinGecko → rubric → verdict), plain hand-written SVG,
+      rendered and visually checked — all text fits, no overflow.
+      Referenced from README. Local-only until pushed.
 
 ### 3. Repo + submit checklist
 - [x] **GitHub blocker RESOLVED 9 Dec 2026 (was: kedaimastani SUSPENDED).**
@@ -83,7 +85,8 @@ demo package updated to key-verified numbers.** Repo pushed (scaffold
       approval (standing gate) — the key-verified updates in `agent.py`,
       `README.md`, `PLAN.md`, `examples/` and `demo/` are local-only
       until he says push.
-- [ ] Add a LICENSE (MIT) file before submission (not yet in the repo).
+- [x] LICENSE (MIT) added 9 Dec 2026 — Copyright (c) 2026 Indra Ross.
+      Local-only until pushed.
 - [ ] Submission needs (per Superteam Earn listing): public repo URL +
       3-min demo link. Submit only with Indra's explicit YES per item
       (standing approval-gate rule).

@@ -141,11 +141,18 @@ explicitly.
    flags feed the same rubric — JUP's 64.7% top-10 share is why it
    lands MEDIUM. Repo link + "Data by CoinGecko API".
 
+## Architecture
+
+`architecture.svg` — address → CoinGecko API (free endpoint + key-gated
+onchain) → transparent rubric → verdict. Plain SVG, no generated imagery.
+
 ## Files
 
 - `agent.py` — the whole agent (stdlib only)
+- `architecture.svg` — the diagram above
 - `examples/` — live sample outputs
+- `demo/` — 3-minute demo script, runner and rehearsal log
 - `.env.example`, `.gitignore` — key handling
-- `PLAN.md` — what remains before submission
+- `LICENSE` (MIT), `PLAN.md` — what remains before submission
 
 Data by CoinGecko API.
