@@ -200,33 +200,67 @@ def score_concentration(onchain, circ, total, vol24, ath_drawdown_pct):
     Returns (points, verified_bool, notes_list)."""
     notes = []
     if onchain:
-        # Defensive parsing: field names vary across CoinGecko onchain
-        # responses. Any signal we cannot find is reported, not invented.
+        # Field names verified live 9 Dec 2026 against the hackathon
+        # Analyst key, /onchain/.../tokens/{address}/info. The /tokens
+        # endpoint carries NO holder fields at all. Any signal we cannot
+        # find is reported, not invented.
         attrs = (onchain.get("data") or {}).get("attributes") or {}
         gt = attrs.get("gt_score")
-        holders = attrs.get("holders") or attrs.get("holder_count")
+        holders = attrs.get("holders") or {}
+        # holders: {"count": int, "distribution_percentage":
+        #           {"top_10": "40.74", "11_20": ..., "21_40": ...,
+        #            "rest": ...}, "last_updated": ...}
         top10 = None
-        for key in ("top_10_holders_percentage", "top10_percentage",
-                    "top_holders_percentage"):
-            if attrs.get(key) is not None:
-                top10 = attrs[key]
-                break
+        if isinstance(holders, dict):
+            dist = holders.get("distribution_percentage") or {}
+            raw = dist.get("top_10")
+            if raw is not None:
+                try:
+                    top10 = float(raw)
+                except (TypeError, ValueError):
+                    top10 = None
+        if top10 is None:  # fallback: flat field names, if added later
+            for key in ("top_10_holders_percentage", "top10_percentage",
+                        "top_holders_percentage"):
+                if attrs.get(key) is not None:
+                    try:
+                        top10 = float(attrs[key])
+                    except (TypeError, ValueError):
+                        top10 = None
+                    break
+        holder_count = (holders.get("count")
+                        if isinstance(holders, dict) else None)
         pts = 10
         if gt is not None:
-            pts = max(0, min(20, int(round(gt / 5))))  # GT score is 0-100
-            notes.append(f"GeckoTerminal GT Score {gt}/100")
+            pts = max(0, min(20, int(round(float(gt) / 5))))  # GT is 0-100
+            notes.append(f"GeckoTerminal GT Score {float(gt):.1f}/100")
         if top10 is not None:
             pts = _tier(100 - top10, [(90, 20), (70, 15), (50, 10), (30, 5), (0, 0)])
             notes.append(f"top-10 holders own {top10:.1f}% of supply")
-        if holders:
-            notes.append(f"{holders:,} holders")
-        for flag in ("mint_authority_disabled", "freeze_authority_disabled"):
-            if attrs.get(flag) is False:
-                notes.append(f"WARNING: {flag.replace('_', ' ')} is NOT disabled")
+        if holder_count:
+            notes.append(f"{holder_count:,} holders")
+        # mint/freeze authority: "no" = disabled (good), "yes" = enabled.
+        for field, label in (("mint_authority", "mint authority"),
+                             ("freeze_authority", "freeze authority")):
+            val = attrs.get(field)
+            if val is False or (isinstance(val, str)
+                                and val.lower() == "yes"):
+                notes.append(f"WARNING: {label} is NOT disabled")
                 pts = max(0, pts - 5)
-        if attrs.get("honeypot") is True:
+        honeypot = attrs.get("is_honeypot", attrs.get("honeypot"))
+        if honeypot is True or (isinstance(honeypot, str)
+                                and honeypot.lower() == "yes"):
             notes.append("WARNING: flagged as a honeypot")
             pts = 0
+        elif isinstance(honeypot, str) and honeypot.lower() == "unknown":
+            notes.append("honeypot status unknown")
+        dev_hold = attrs.get("developer_holding_percentage")
+        try:
+            dev_hold_f = float(dev_hold) if dev_hold is not None else None
+        except (TypeError, ValueError):
+            dev_hold_f = None
+        if dev_hold_f:
+            notes.append(f"developer holds {dev_hold_f:.1f}% of supply")
         return pts, True, notes or ["onchain data present, no holder breakdown found"]
     # No-key path: neutral base + float + red-flag checks.
     pts = 10

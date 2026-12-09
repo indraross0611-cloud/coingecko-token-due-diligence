@@ -9,12 +9,13 @@ auditable risk verdict on the token. Read-only, no wallet, no trading.
 ## What it does
 
 ```
+$ export COINGECKO_API_KEY=...   # Analyst key, received 9 Dec 2026
 $ python agent.py DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263
 
 TOKEN DUE-DILIGENCE  —  Bonk (BONK)
-Price $0.00000192 · Market cap $169.20M · 24h volume $17.09M
-Change 24h +0.24% · 7d -11.44% · 30d -30.80% · -96.70% from ATH
-SCORE: 65/100 → MEDIUM RISK
+Price $0.00000189 · Market cap $166.22M · 24h volume $16.73M
+Change 24h -2.25% · 7d -11.05% · 30d -29.66% · -96.76% from ATH
+SCORE: 63/100 → MEDIUM RISK
 ```
 
 It prints the raw numbers first, then a 0–100 score broken into five
@@ -30,7 +31,7 @@ No dependencies — Python 3.10+ standard library only.
 python agent.py <solana_contract_address> [--json]
 ```
 
-Examples (live-tested 8 Dec 2026, outputs in `examples/`):
+Examples (live-tested 9 Dec 2026 with the Analyst key, outputs in `examples/`):
 
 ```bash
 python agent.py So11111111111111111111111111111111111111112   # Wrapped SOL
@@ -49,9 +50,10 @@ export COINGECKO_API_KEY=your_key_here   # or copy .env.example to .env
 
 Without a key the agent uses the free public API (`api.coingecko.com`)
 and works fully for price/market data. With the hackathon Analyst key
-(requested via the Tally form, pending) it switches to
-`pro-api.coingecko.com` and enables the onchain endpoints. The key is
-never hardcoded and never committed (see `.gitignore`).
+(received 9 Dec 2026 via the Tally form; Analyst access until
+31 Dec 2026) it switches to `pro-api.coingecko.com` and enables the
+onchain endpoints. The key is never hardcoded and never committed
+(see `.gitignore`); keep it in `.env` only.
 
 ## Endpoints used
 
@@ -60,12 +62,21 @@ never hardcoded and never committed (see `.gitignore`).
 | `GET /coins/solana/contract/{address}` | No — free public API | Name/symbol, price, market cap, 24h volume, price change 24h/7d/30d, ATH + drawdown, circulating/total supply, tickers (exchange breadth) |
 | `GET /onchain/networks/solana/tokens/{address}?include=top_pools` | **Yes** | Pool liquidity/reserve, FDV, 24h volume, buy/sell txns, pool age |
 | `GET /onchain/networks/solana/tokens/{address}/info` | **Yes** | GT Score, holder count/distribution, mint/freeze authority, honeypot flag, socials |
-| `GET /onchain/networks/solana/tokens/{address}/top_holders` | **Yes** | Top-holder list (planned — see PLAN.md) |
+| `GET /onchain/networks/solana/tokens/{address}/top_holders` | **Yes** | Top-holder list — verified live 9 Dec 2026 (returns `holders[]` with `percentage` per wallet); the agent reads the top-10 share from `/info` instead, so this endpoint is currently unused |
 
 Verified 8 Dec 2026: **all `/onchain/` endpoints return 401 without a
 key**, while `/coins/solana/contract/` works key-free. That is why the
 concentration pillar is honestly marked UNVERIFIED in free mode instead
 of pretending holder data exists.
+
+Verified 9 Dec 2026 with the key: `/info` returns `gt_score`,
+`holders.count` + `holders.distribution_percentage.top_10` (string
+percent), `mint_authority` / `freeze_authority` (`"no"` = disabled),
+`is_honeypot` (`"unknown"` / `"yes"` / `"no"`) and
+`developer_holding_percentage`. The first draft of `agent.py` guessed
+different field names (`mint_authority_disabled`, `honeypot`, flat
+`top_10_holders_percentage`) — corrected 9 Dec 2026 to the real ones.
+`/tokens/{address}` itself carries no holder fields at all.
 
 Other verified quirks:
 
@@ -90,20 +101,24 @@ Other verified quirks:
 | Concentration / red flags | 20 | **With key:** GT Score + top-10 holder share + mint/freeze/honeypot flags. **Without key:** neutral 10 + circulating-float bonus (up to +5) − flags (thin volume, ≥95% ATH drawdown) |
 | **Verdict** | | **≥70 LOW RISK · 40–69 MEDIUM RISK · <40 HIGH RISK** |
 
-## Sample results (live, 8 Dec 2026 ~21:40 WIB)
+## Sample results (live, 9 Dec 2026 ~07:21 WIB, WITH Analyst key)
 
 | Token | Price | MCap | 24h Vol | 7d / 30d | Score | Verdict |
 |---|---|---|---|---|---|---|
-| Wrapped SOL | $59.89 | $830M | $294M | −18% / −33% | 79 | LOW RISK |
-| BONK | $0.00000192 | $169M | $17M | −11% / −31% | 65 | MEDIUM RISK |
-| JUP | $0.199 | $661M | $37M | −19% / −17% | 68 | MEDIUM RISK |
+| Wrapped SOL | $59.89 | $830M | $277M | −17% / −31% | 69 | MEDIUM RISK |
+| BONK | $0.00000189 | $166M | $17M | −11% / −30% | 63 | MEDIUM RISK |
+| JUP | $0.199 | $661M | $34M | −17% / −14% | 62 | MEDIUM RISK |
 
 Full outputs: `examples/wrapped-sol.txt`, `examples/bonk.txt`,
 `examples/jup.txt`, `examples/bonk.json`, `examples/error-cases.txt`.
 
-Note the market was sharply down that day (SOL −33% in 30d), which is
-why even large caps land in MEDIUM — the volatility pillar is doing
-its job. BONK's −97% drawdown from ATH is flagged explicitly.
+The key changed the story: without it all three scored higher because
+the concentration pillar was a neutral guess (Wrapped SOL 79 LOW,
+BONK 65, JUP 70 LOW in the 9 Dec no-key rehearsal). With verified
+holder data, all three land MEDIUM — JUP's top-10 holders own 64.7%
+of supply, BONK's 40.7%. The key didn't make tokens look better; it
+made the scores honest. BONK's −97% drawdown from ATH is flagged
+explicitly.
 
 ## Demo script outline (3-minute video)
 
@@ -121,9 +136,10 @@ its job. BONK's −97% drawdown from ATH is flagged explicitly.
    CoinGecko API (free endpoint + key-gated onchain) → transparent
    rubric → verdict. Stress: every score point traces to a printed
    number; holder pillar is labelled UNVERIFIED without the key.
-5. **2:30–3:00 — What the key unlocks + close:** with the Analyst key,
-   real holder concentration, pool liquidity and GT Score feed the same
-   rubric. Repo link + "Data by CoinGecko API".
+5. **2:30–3:00 — What the key verified + close:** with the Analyst key,
+   real holder concentration (top-10 share), GT Score and mint/freeze
+   flags feed the same rubric — JUP's 64.7% top-10 share is why it
+   lands MEDIUM. Repo link + "Data by CoinGecko API".
 
 ## Files
 

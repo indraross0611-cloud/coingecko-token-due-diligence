@@ -2,18 +2,18 @@
 TOKEN DUE-DILIGENCE  —  Bonk (BONK)
 ================================================================
 Contract : DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263
-CoinGecko: bonk  |  data mode: free public API (onchain holder data unavailable)
+CoinGecko: bonk  |  data mode: Pro/Analyst key (onchain enabled)
 
 RAW NUMBERS (CoinGecko API v3, live)
-  Price          : $1.92e-06
-  Market cap     : $169.20M
-  24h volume     : $17.09M
-  Change 24h     : +0.24%
-  Change 7d      : -11.44%
-  Change 30d     : -30.80%
-  ATH            : $5.82e-05 (-96.70% from ATH, 2024-11-19T20:01:06.000Z)
-  Circulating    : 87,994,262,176,925
-  Total supply   : 87,994,262,176,925
+  Price          : $1.89e-06
+  Market cap     : $166.22M
+  24h volume     : $16.73M
+  Change 24h     : -2.25%
+  Change 7d      : -11.05%
+  Change 30d     : -29.66%
+  ATH            : $5.82e-05 (-96.76% from ATH, 2024-11-19T20:01:06.000Z)
+  Circulating    : 87,994,262,131,901
+  Total supply   : 87,994,262,131,901
   Tickers        : 100 exchanges listed (trust score not provided by this endpoint)
 
 SCORE (0-100, higher = safer)
@@ -21,15 +21,14 @@ SCORE (0-100, higher = safer)
   Market size                  12/20
   Volatility                    8/20
   Trading activity             13/15
-  Concentration / red flags    12/20
-  TOTAL                        65/100
+  Concentration / red flags    10/20
+  TOTAL                        63/100
 
-VERDICT: MEDIUM RISK  (65/100)
+VERDICT: MEDIUM RISK  (63/100)
 Why:
   - Weakest pillar: volatility (8/20 points).
-  - Weakest pillar: market size (12/20 points).
-  - Holder concentration is UNVERIFIED (no API key) — do not treat this as a clean bill of health.
-  ! WARNING: -97% below all-time high
+  - Weakest pillar: holder concentration (10/20 points).
+  - GeckoTerminal GT Score 56.6/100
 
 Disclaimer: automated due-diligence signal only, not financial advice. Always verify the contract address yourself.
 Data by CoinGecko API.

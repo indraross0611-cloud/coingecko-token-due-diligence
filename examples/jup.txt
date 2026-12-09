@@ -2,15 +2,15 @@
 TOKEN DUE-DILIGENCE  —  Jupiter (JUP)
 ================================================================
 Contract : JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN
-CoinGecko: jupiter-exchange-solana  |  data mode: free public API (onchain holder data unavailable)
+CoinGecko: jupiter-exchange-solana  |  data mode: Pro/Analyst key (onchain enabled)
 
 RAW NUMBERS (CoinGecko API v3, live)
-  Price          : $0.199064
-  Market cap     : $660.77M
-  24h volume     : $36.79M
-  Change 24h     : -2.74%
-  Change 7d      : -18.59%
-  Change 30d     : -16.68%
+  Price          : $0.199067
+  Market cap     : $660.78M
+  24h volume     : $34.37M
+  Change 24h     : -0.28%
+  Change 7d      : -16.63%
+  Change 30d     : -14.08%
   ATH            : $2.00 (-90.05% from ATH, 2024-01-31T07:02:47.000Z)
   Circulating    : 3,319,369,204
   Total supply   : 6,861,485,465
@@ -21,14 +21,14 @@ SCORE (0-100, higher = safer)
   Market size                  12/20
   Volatility                   14/20
   Trading activity             11/15
-  Concentration / red flags    11/20
-  TOTAL                        68/100
+  Concentration / red flags     5/20
+  TOTAL                        62/100
 
-VERDICT: MEDIUM RISK  (68/100)
+VERDICT: MEDIUM RISK  (62/100)
 Why:
-  - Weakest pillar: holder concentration (11/20 points).
+  - Weakest pillar: holder concentration (5/20 points).
   - Weakest pillar: market size (12/20 points).
-  - Holder concentration is UNVERIFIED (no API key) — do not treat this as a clean bill of health.
+  - GeckoTerminal GT Score 89.6/100
 
 Disclaimer: automated due-diligence signal only, not financial advice. Always verify the contract address yourself.
 Data by CoinGecko API.

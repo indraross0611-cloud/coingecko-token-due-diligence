@@ -4,19 +4,22 @@
 **Entry:** Idea A — paste a Solana contract address, get a transparent 0–100 risk score.
 **Repo:** https://github.com/indraross0611-cloud/coingecko-token-due-diligence
 **Runner:** `./demo.sh` (runs the agent live on BONK, then JUP)
-**Rehearsal run:** 9 Dec 2026 — BONK 65/100 MEDIUM RISK, JUP 70/100 LOW RISK
+**Rehearsal run (with Analyst key):** 9 Dec 2026 ~07:21 WIB — BONK 63/100 MEDIUM RISK, JUP 62/100 MEDIUM RISK
 (full log: `demo-run-2026-12-09.txt`)
 
 ## How to use this file
 
 - Narration is in blockquotes (`>`). **Read only the blockquotes aloud, word for word.**
 - `[ON SCREEN]` lines are stage directions, not spoken.
-- **Numbers in the narration are rehearsal values from 9 Dec.** Scores are live
-  and can move between rehearsal and recording (JUP was 68 MEDIUM on 8 Dec and
-  70 LOW on 9 Dec). Before recording, run `./demo.sh` once and, if a score or
-  verdict differs, say the number on the screen, not the number in this file.
-- Total narration: **319 words ≈ 2:07–2:27 read aloud** (130–150 wpm;
-  2:39 even at a slow 120 wpm), leaving room inside 3:00 for terminal output
+- **Numbers in the narration are rehearsal values from 9 Dec (with the
+  Analyst key).** Scores are live and can move between rehearsal and
+  recording (JUP was 68 MEDIUM on 8 Dec and 70 LOW on 9 Dec, both without
+  the key — then 62 MEDIUM once the key verified holder data: the top ten
+  holders own 64.7% of supply). Before recording, run `./demo.sh` once
+  and, if a score or verdict differs, say the number on the screen, not
+  the number in this file.
+- Total narration: **317 words ≈ 2:07–2:26 read aloud** (130–150 wpm;
+  2:38 even at a slow 120 wpm), leaving room inside 3:00 for terminal output
   and pauses. Counted mechanically from the blockquote lines. Do not rush;
   do not ad-lib extra claims.
 
@@ -26,6 +29,9 @@
   Close unrelated tabs/apps. The terminal is the whole video — no facecam needed.
 - Run `bash demo.sh` from `demo/` (or `./demo.sh` after `chmod +x demo.sh` — the executable bit does not survive a GitHub upload) and record the terminal while it runs.
   The script already pauses between runs so the verdict stays readable.
+  Run it with the Analyst key loaded (`export COINGECKO_API_KEY=...` from
+  `.env`) so the on-screen holder data is the verified kind — and never
+  show the key itself on screen.
 - Record the voiceover separately (or live) and cut to ≤ 3:00.
 
 ---
@@ -47,11 +53,11 @@
 [ON SCREEN: run `./demo.sh`. Say nothing while each command's output prints;
 narrate only in the gaps. The script pauses 5 seconds between runs.]
 
-> First, BONK. I paste the contract address and run it. Price, market cap, twenty-four-hour volume — all live from CoinGecko. The score comes back sixty-five out of a hundred — medium risk. Volatility is the weakest pillar, and BONK is ninety-seven percent below its all-time high.
+> First, BONK. I paste the contract address and run it. Price, market cap, twenty-four-hour volume — all live from CoinGecko. The score comes back sixty-three out of a hundred — medium risk. Volatility is the weakest pillar, and BONK is ninety-seven percent below its all-time high.
 
 [ON SCREEN: pause on the BONK verdict while the script waits, then JUP runs.]
 
-> Now JUP, Jupiter — same command, different address. Seventy out of a hundred — low risk, but only just. Steadier price, bigger market cap — and the weakest pillar this time is holder concentration, which the agent marks unverified. Same scorecard, two different stories.
+> Now JUP, Jupiter — same command, different address. Sixty-two out of a hundred — medium risk. Steadier price, bigger market cap — but the top ten holders own almost sixty-five percent of the supply, so holder concentration is the weakest pillar. Same scorecard, two different stories.
 
 [ON SCREEN: let the JUP verdict sit for a beat before moving on.]
 
@@ -59,7 +65,7 @@ narrate only in the gaps. The script pauses 5 seconds between runs.]
 
 [ON SCREEN: terminal showing the JUP score block, or the README rubric table.]
 
-> How the score works: five pillars — liquidity, market size, volatility, trading activity, and concentration. Seventy and above is low risk, forty to sixty-nine is medium, below forty is high. All the data comes from CoinGecko's free public API. One honest limit: without the Analyst API key, holder concentration can't be verified yet, so the agent scores that pillar neutral and labels it unverified, instead of inventing holder data. The code is public on GitHub — link below. Data by CoinGecko API. Check before you ape.
+> How the score works: five pillars — liquidity, market size, volatility, trading activity, and concentration. Seventy and above is low risk, forty to sixty-nine is medium, below forty is high. Price and market data come from CoinGecko's free public API; holder concentration comes from the onchain endpoints with the Analyst API key — so the top-ten holder share is a real number, not a guess. The code is public on GitHub — link below. Data by CoinGecko API. Check before you ape.
 
 [ON SCREEN: end card — repo URL + "Data by CoinGecko API". Cut by 3:00.]
 
@@ -67,25 +73,28 @@ narrate only in the gaps. The script pauses 5 seconds between runs.]
 
 ## Honesty checklist (read before recording — do NOT claim these)
 
-- [ ] Do NOT claim the agent verifies holders. The concentration pillar is
-      **UNVERIFIED** in free mode and the script says so on screen.
+- [ ] Do NOT claim holder data is verified when it isn't. In free mode the
+      concentration pillar is **UNVERIFIED** — but this recording runs WITH
+      the Analyst key, so the holder numbers on screen are verified; say
+      so, and never show the key itself on screen.
 - [ ] Do NOT quote a score the screen doesn't show. Scores are live; the
       numbers in this file are the 9 Dec rehearsal, not a promise.
-- [ ] Do NOT claim the Analyst key is already integrated. The key is still
-      pending; the onchain endpoints (`/info`, `/top_holders`) return 401
-      without it. What the key will unlock is a future improvement, not a
-      current feature.
+- [ ] Do NOT claim the Analyst key is still pending. It arrived 9 Dec 2026
+      and is integrated — the onchain endpoints (`/info`, `/top_holders`)
+      return real holder data with it, and 401 without it.
 - [ ] Do NOT present this as financial advice. The CLI prints that
       disclaimer itself; leave it visible in the recording.
 - [ ] "Data by CoinGecko API" attribution must be visible (it is in the
       CLI output and in the end card).
 
-## Rehearsal reference (9 Dec 2026, `./demo.sh`, free public API)
+## Rehearsal reference (9 Dec 2026 ~07:21 WIB, `./demo.sh`, WITH Analyst key)
 
 | Token | Contract | Price | MCap | 24h Vol | 7d / 30d | Score | Verdict |
 |---|---|---|---|---|---|---|---|
-| BONK | `DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263` | $0.0000019 | $167.03M | $16.87M | −12.55% / −31.69% | 65 | MEDIUM RISK |
-| JUP | `JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN` | $0.200937 | $666.95M | $35.13M | −18.25% / −15.50% | 70 | LOW RISK |
+| BONK | `DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263` | $0.00000189 | $166.22M | $16.73M | −11.05% / −29.66% | 63 | MEDIUM RISK |
+| JUP | `JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN` | $0.199067 | $660.78M | $34.37M | −16.63% / −14.08% | 62 | MEDIUM RISK |
 
-Note the JUP verdict moved since 8 Dec (68 MEDIUM → 70 LOW) while BONK stayed
-65 MEDIUM — that is the live-data story, and it is fine to mention if asked.
+JUP's story is the demo's strongest beat: it scored 68 MEDIUM on 8 Dec and
+70 LOW on 9 Dec, both without the key — then dropped to 62 MEDIUM once the
+key verified holder data (top-10 holders own 64.7% of supply, GT Score
+89.6). The key didn't make the token look better; it made the score honest.

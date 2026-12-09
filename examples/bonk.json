@@ -3,38 +3,39 @@
   "name": "Bonk",
   "symbol": "BONK",
   "coingecko_id": "bonk",
-  "price_usd": 1.92e-06,
-  "market_cap_usd": 169201084,
-  "volume_24h_usd": 17090227,
-  "price_change_24h_pct": 0.24303,
-  "price_change_7d_pct": -11.44275,
-  "price_change_30d_pct": -30.79578,
+  "price_usd": 1.89e-06,
+  "market_cap_usd": 166217430,
+  "volume_24h_usd": 16726463,
+  "price_change_24h_pct": -2.24532,
+  "price_change_7d_pct": -11.0549,
+  "price_change_30d_pct": -29.66425,
   "ath_usd": 5.825e-05,
-  "ath_change_pct": -96.69895,
+  "ath_change_pct": -96.75716,
   "ath_date": "2024-11-19T20:01:06.000Z",
-  "circulating_supply": 87994262176925.12,
-  "total_supply": 87994262176925.12,
+  "circulating_supply": 87994262131901.4,
+  "total_supply": 87994262131901.4,
   "tickers_count": 100,
   "trusted_tickers_count": null,
   "genesis_date": null,
-  "onchain_verified": false,
+  "onchain_verified": true,
   "concentration_notes": [
-    "UNVERIFIED \u2014 holder data needs the CoinGecko Analyst key (onchain endpoints return 401 without it)",
-    "circulating float 100.0% of total supply",
-    "WARNING: -97% below all-time high"
+    "GeckoTerminal GT Score 56.6/100",
+    "top-10 holders own 40.7% of supply",
+    "1,015,306 holders",
+    "honeypot status unknown"
   ],
   "sub_scores": {
     "liquidity": 20,
     "market_size": 12,
     "volatility": 8,
     "activity": 13,
-    "concentration": 12
+    "concentration": 10
   },
-  "score": 65,
+  "score": 63,
   "verdict": "MEDIUM RISK",
   "reasons": [
     "Weakest pillar: volatility (8/20 points).",
-    "Weakest pillar: market size (12/20 points).",
-    "Holder concentration is UNVERIFIED (no API key) \u2014 do not treat this as a clean bill of health."
+    "Weakest pillar: holder concentration (10/20 points).",
+    "GeckoTerminal GT Score 56.6/100"
   ]
 }
